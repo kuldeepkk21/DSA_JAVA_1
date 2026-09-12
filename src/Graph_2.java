@@ -3,6 +3,8 @@
 import java.util.*;
 import java.util.Queue;
 import java.util.LinkedList;
+import java.util.Stack;
+
 public class Graph_2 {
 
     class Edge {
@@ -44,7 +46,7 @@ public class Graph_2 {
         graph[6].add(new Edge(6,5));
     }
 
-    public void BFS(ArrayList<Edge> graph[], boolean[] visited, int start) {
+    public void BFS(ArrayList<Edge> graph[], boolean[] visited, int start) {   // O(V + E)
 
         Queue<Integer> q = new LinkedList<>();
         q.add(start);
@@ -64,15 +66,15 @@ public class Graph_2 {
         System.out.println();
     }
 
-    public void DFS(ArrayList<Edge> graph[], int curr, boolean[] visit) {
-            System.out.print(curr + " ");
-            visit[curr] = true;
-            for (int i = 0; i < graph[curr].size(); i++) {
-                Edge e = graph[curr].get(i);
-                if (visit[e.dest] == false) {
-                    DFS(graph, e.dest, visit);
-                }
+    public void DFS(ArrayList<Edge> graph[], int curr, boolean[] visit) {   // O(V + E)
+        System.out.print(curr + " ");
+        visit[curr] = true;
+        for (int i = 0; i < graph[curr].size(); i++) {
+            Edge e = graph[curr].get(i);
+            if (visit[e.dest] == false) {
+                DFS(graph, e.dest, visit);
             }
+        }
     }
 
     public void main(String[] args) {
@@ -81,16 +83,14 @@ public class Graph_2 {
         createGraph(graph);
         boolean[] visited = new boolean[V];
 
-        // if graph is break down into pieces
+//      if graph is break down into pieces
         for (int i = 0; i < V; i++) {
             if (visited[i] == false) {
                 BFS(graph, visited, i);
             }
         }
 
-        boolean[] visit = new boolean[V];
         System.out.println("kuldeep");
-        DFS(graph, 0, visit);
-
+        DFS(graph, 0, visited);
     }
 }

@@ -1,3 +1,4 @@
+import java.util.*;
 public class Binary_Search_Tree {
     static class Node {
         int data;
@@ -11,7 +12,7 @@ public class Binary_Search_Tree {
         }
     }
 
-    public static Node createBST(Node root, int val) {
+    public static Node createBST(Node root, int val) {    // O(H)
         if (root == null) {
             Node newNode = new Node(val);
             root = newNode;
@@ -27,19 +28,18 @@ public class Binary_Search_Tree {
         return root;
     }
 
-    public static boolean searchBST(Node root, int val) {
+    public static boolean searchBST(Node root, int key) {     // O(H)
         if (root == null) {
             return false;
         }
-
-        if (root.data == val) {
+        if (root.data == key) {
             return true;
         }
-        else if (val < root.data) {
-            return searchBST(root.left, val);
+        else if (key < root.data) {
+            return searchBST(root.left, key);
         }
         else {
-            return searchBST(root.right, val);
+            return searchBST(root.right, key);
         }
     }
 
@@ -47,7 +47,6 @@ public class Binary_Search_Tree {
         if (root == null) {
             return null;
         }
-        
         if (val < root.data) {
             root.left = deleteBST(root.left, val);
         } else if (val > root.data) {
@@ -82,18 +81,58 @@ public class Binary_Search_Tree {
         inOrder(root.right);
     }
 
+    public static void printInRange(Node root, int x, int y) {
+        if (root == null) {
+            return;
+        }
+        if (root.data >= x && root.data <= y) {
+            System.out.println(root.data);
+            printInRange(root.left, x, y);
+            printInRange(root.right, x, y);
+        }
+        if (root.data < x) {
+            printInRange(root.right, x, y);
+        }
+        if (root.data > y) {
+            printInRange(root.left, x, y);
+        }
+    }
+
+    static ArrayList<Integer> list = new ArrayList<>();
+
+    public static void root_to_leaf_paths(Node root) {
+        if (root == null) {
+            return;
+        }
+        list.add(root.data);
+        if (root.left == null && root.right == null) {
+            for (int i=0; i < list.size(); i++) {
+                System.out.print(list.get(i)+" ");
+            }
+            System.out.println();
+        } else {
+            root_to_leaf_paths(root.left);
+            root_to_leaf_paths(root.right);
+        }
+        list.removeLast();
+    }
+
+
     public static void main(String[] args) {
-        int[] values = {5,1,3,4,2,7};
+        int[] values = {5,1,3,4,2,7,9};
         Node root = null;
 
         for (int i = 0; i < values.length; i ++) {
             root = createBST(root, values[i]);
         }
+//        inOrder(root);
+//        System.out.println(searchBST(root, 7));
+//
+//        deleteBST(root, 3);
+//
         inOrder(root);
-        System.out.println(searchBST(root, 7));
 
-        deleteBST(root, 3);
-
-        inOrder(root);
+//        printInRange(root, 4, 8);
+        root_to_leaf_paths(root);
     }
 }
